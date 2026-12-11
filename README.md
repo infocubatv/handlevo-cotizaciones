@@ -1,8 +1,8 @@
 # Handlevo Cotizaciones
 
-Get a preliminary labor estimate for eligible home repairs, maintenance, and other physical services in the United States. The tool uses the job’s ZIP code, the service, and the quantity when it applies. Results are available in English and Spanish.
+[Handlevo](https://handlevo.com/) is an online-only platform in the United States, not a local service company. This public MCP connector returns preliminary labor estimates for eligible home projects using the job type, ZIP code, and measurements or quantities when applicable. Results are available in English and Spanish.
 
-The estimate covers labor. Materials are priced separately. Handlevo confirms the scope and final price before booking.
+An estimate is not a final price or a booking. Materials are priced separately.
 
 ## Connect in Claude
 
@@ -12,12 +12,19 @@ The estimate covers labor. Materials are priced separately. Handlevo confirms th
 
 The server uses Streamable HTTP. It offers the read-only `estimate_home_service` tool and links to the appropriate page on Handlevo to continue.
 
-[Get an estimate on Handlevo](https://handlevo.com/en/coverage/) · [How estimates are calculated](https://handlevo.com/en/how-we-estimate/) · [Privacy](https://handlevo.com/en/privacy/) · [Contact](https://handlevo.com/en/support/contact/)
+[Get an estimate on Handlevo](https://handlevo.com/en/coverage/) · [How estimates are calculated](https://handlevo.com/en/how-we-estimate/) · [Privacy](https://handlevo.com/en/privacy/)
 
 ## Español
 
-Handlevo Cotizaciones consulta estimados preliminares de mano de obra por ZIP en Estados Unidos. Indica el trabajo, el ZIP y la cantidad o las medidas cuando correspondan. Los materiales se calculan por separado y Handlevo confirma el precio final antes de contratar.
+[Handlevo](https://handlevo.com/es/) es una plataforma 100 % en línea en Estados Unidos, no una empresa local de servicios. Este conector MCP público consulta estimados preliminares de mano de obra para trabajos elegibles. Indica el trabajo, el código ZIP y la cantidad o las medidas cuando correspondan. Los materiales se calculan por separado. El estimado no es un precio final ni una reserva.
 
 En Claude, abre **Plugins → Agregar → Agregar conector personalizado**. Escribe **Handlevo Cotizaciones**, pega `https://handlevo.com/api/quotes/mcp/claude` y elige la opción sin inicio de sesión.
 
-[Cobertura y precios](https://handlevo.com/es/cobertura/) · [Cómo calculamos los estimados](https://handlevo.com/es/como-calculamos-estimados/) · [Privacidad](https://handlevo.com/es/privacidad/) · [Contacto](https://handlevo.com/es/soporte/contacto/)
+[Cobertura y precios](https://handlevo.com/es/cobertura/) · [Cómo calculamos los estimados](https://handlevo.com/es/como-calculamos-estimados/) · [Privacidad](https://handlevo.com/es/privacidad/)
+
+## HVAC cost guide / Guía de costos de climatización
+
+- [English: What affects HVAC repair costs?](https://handlevo.com/en/guides/hvac-replacement-cost/)
+- [Español: ¿Cuánto puede costar reparar el aire o la calefacción?](https://handlevo.com/es/costos-de-aire-acondicionado-y-calefaccion/)
+
+The guides are informational and do not offer or quote HVAC work. Las guías son informativas: no ofrecen ni cotizan trabajos de climatización.
