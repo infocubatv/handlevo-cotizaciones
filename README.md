@@ -28,3 +28,7 @@ En Claude, abre **Plugins → Agregar → Agregar conector personalizado**. Escr
 - [Español: ¿Cuánto puede costar reparar el aire o la calefacción?](https://handlevo.com/es/costos-de-aire-acondicionado-y-calefaccion/)
 
 The guides are informational and do not offer or quote HVAC work. Las guías son informativas: no ofrecen ni cotizan trabajos de climatización.
+
+## Online estimate checklist
+
+- [Garage organization: online estimate checklist](community/garage-organization-estimate-checklist.md): a copyable description for an initial online estimate.
