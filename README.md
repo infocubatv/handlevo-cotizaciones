@@ -1,101 +1,84 @@
-# Handlevo Cotizaciones
+# Handlevo Cotizaciones — software de cotizaciones profesionales
 
-[Handlevo](https://handlevo.com/) is an online-only platform in the United States, not a local service company. This public MCP connector returns preliminary labor estimates for eligible home projects using the job type, ZIP code, and measurements or quantities when applicable. Results are available in English and Spanish.
+**Handlevo** es una plataforma de cotizaciones y presupuestos para trabajos de mantenimiento, reparaciones y mejoras en Estados Unidos. Funciona en la web y mediante conectores de IA. **No presta servicios físicos, no contrata ni busca profesionales, no gestiona citas, no realiza llamadas ni despacha trabajos.**
 
-An estimate is not a final price or a booking. Materials are priced separately.
+**Handlevo** is an online estimating and job-quoting platform for U.S. maintenance, repairs and improvement projects, available through its website and compatible AI connectors. **Handlevo is not a contractor, booking service, professional marketplace, dispatcher or provider of on-site work.**
 
-## One connector, shared account access
+- **Web:** https://handlevo.com/
+- **Presupuestos en español:** https://handlevo.com/es/presupuesto/
+- **English estimates:** https://handlevo.com/en/project-estimate/
+- **Canonical MCP endpoint:** `https://handlevo.com/api/quotes/mcp` (Streamable HTTP)
+- **Public catalog:** https://handlevo.com/api/quotes/project/catalog
+- **Quote-access contract:** https://handlevo.com/api/quotes/individual
+- **Planning OpenAPI:** https://handlevo.com/api/quotes/project/planning-openapi.json
 
-The canonical endpoint is `https://handlevo.com/api/quotes/mcp` (Streamable HTTP). Existing URLs remain supported: `/api/chatgpt/mcp`, `/api/quotes/mcp/claude`, and `/api/quotes/mcp/grok`. Keep the exact resource URL used during OAuth; tokens are bound to that URL.
+## What the product does / Qué hace
 
-Sign in to the same Handlevo account on the website and in each compatible MCP client. One useful individual quote is available per account per day, resetting at midnight in America/New_York. The allowance is shared across channels. Additional photos, clarifications, revisions of the same job, identical retries and saved-result retrieval do not use another unit. Incomplete calculations do not consume the allowance. Hiring a professional and tracking an order remain independent of the estimate allowance.
+Create and revise itemized estimates using the job type, confirmed dimensions, quantity and U.S. ZIP code. Where available, see reference ranges with their original source, date, geography, limits and exclusions. Labor and materials are separated when supported by the evidence. You can also calculate material takeoffs, compare user-supplied material prices, plan work duration from supplied productivity assumptions, compare lifecycle costs, review saved quotes and print/export them as PDF.
 
-Keep the returned `jobId` for the same job. Change `requestId` when revising inputs; preserve it for an identical retry. A changed ZIP or primary job requires an explicit new job. Account identity does not prove that several accounts belong to the same person, or that two scopes in one ZIP concern the same property.
+Permite elaborar y revisar presupuestos por partidas con trabajo, medidas confirmadas, cantidad y código ZIP de Estados Unidos. Cuando existen fuentes aplicables, muestra rangos orientativos con fecha, ubicación, alcance y exclusiones. Separa mano de obra y materiales cuando la fuente lo permite. También calcula cantidades de materiales, compara precios aportados, planifica duración y permite revisar y exportar cotizaciones.
 
-Individual credit purchases are not enabled. The commercial comparison product below has its own existing entitlement; its credits do not pay for individual project estimates.
+**Data limitations:** A published supplier price is not necessarily a market average. A catalog concept does not guarantee local price coverage. If suitable evidence is missing, Handlevo requires an explicitly supplied amount rather than inventing one. Photographs are reference material; users must confirm quantities, measurements and hidden conditions. Estimates are indicative and neither final contractor offers nor guaranteed prices.
 
-## Tools and when to use them
+**Limitaciones:** Una referencia publicada no garantiza que represente el precio promedio del mercado. Si no existe una fuente aplicable, el usuario debe aportar el importe y validar sus supuestos. Una fotografía no establece medidas exactas, cantidades ni daños ocultos. Las cotizaciones son orientativas y no constituyen ofertas vinculantes.
+
+## Free allowance and account security / Cuota gratuita y seguridad
+
+- **Free:** one **new, completed, eligible** estimate per verified Handlevo account per calendar day, resetting at midnight in `America/New_York`.
+- **Shared across channels:** authenticated website and compatible MCP clients use the same account allowance. A connector does not get another free quote on behalf of the same account.
+- **No extra unit:** catalog browsing, preflight, clarifying inputs, revising or retrieving the same saved job, resuming an identical request, and reprinting the same quote.
+- **No unit charged:** incomplete work, unsuccessful processing, or a quote that lacks applicable reference evidence under the published eligibility rules.
+- **Identity and privacy:** sign in using Handlevo account authorization. Never send passwords, payment details or private authorization headers in a chat. An anonymous MCP caller may discover tools and access public planning information but may not consume another person's daily allowance.
+- **New quote:** a different primary job or ZIP is treated as a distinct job. Reuse `jobId` for the same saved job and use an appropriate unique `requestId` for each changed submission; keep the same `requestId` for identical retries.
+
+En español: **una cotización nueva, completa y elegible gratis cada día por cuenta verificada**, compartida entre la web y los conectores de IA, con reinicio a medianoche de Nueva York. Consultar, corregir, recuperar o reimprimir la misma cotización no crea un nuevo consumo. Las consultas públicas del catálogo tampoco consumen cuota.
+
+**Plans / Planes:** Free, Básico, Pro and Equipo may appear as provisional offerings. **Prices and paid subscriptions are not presently open for new purchases.** Do not treat sample prices as approved tariffs. Existing commercial entitlements are separate and must not be silently converted into new subscriptions.
+
+## MCP tools
+
+The individual and public estimating connector provides these tools. Some tools require OAuth; others are read-only public planning operations.
 
 | Tool | Purpose | Access |
 | --- | --- | --- |
-| `get_estimate_catalog` | Find exact concepts, units, measurement bases and missing inputs | Public |
-| `preflight_project_estimate` | Validate up to 20 project lines without amounts or consumption | Public |
-| `get_price_evidence` | Read dated evidence with source, scope, sector and geography | Public |
-| `calculate_material_takeoff` | Calculate material quantities and whole packages from confirmed measurements and coverage | Public, no quote unit |
-| `get_material_cost_indices` | Read dated national material-price indices; not retail prices | Public, no quote unit |
-| `compare_material_options` | Compare 2–5 supplied package prices for equivalent use | Public, explicit comparison assumptions |
-| `plan_work_duration` | Calculate person-hours and crew working days from supplied productivity or hours | Public, no inferred productivity |
-| `compare_material_lifecycle` | Compare supplied installation, maintenance and replacement assumptions | Public, no forecast of market prices |
-| `get_estimate_access` | Read the account allowance and revision access | OAuth |
-| `estimate_home_service` | Preliminary labor estimate for a measured routine service | OAuth and available allowance |
-| `estimate_project_cost` | Structured project estimate with labor, materials, waste, sources and exclusions | OAuth and available allowance |
-| `get_saved_estimate` | Recover a saved result and its original date | OAuth, no additional unit |
-| `evaluate_contractor_quote` | Compare a supplied amount with the same saved scope and cost basis | OAuth, explicit scope confirmation, no additional unit |
-| `compare_home_labor_by_zip` | Compare one labor-only job in 2–5 ZIP codes | Existing commercial bearer entitlement |
+| `get_estimate_catalog` | Concepts, units, scope and missing inputs | Public |
+| `preflight_project_estimate` | Validate project lines without generating a quote | Public |
+| `get_price_evidence` | Source, date, market sector, scope and geography | Public |
+| `calculate_material_takeoff` | Material quantities and whole packages | Public |
+| `get_material_cost_indices` | Dated aggregate indices, not retail prices | Public |
+| `compare_material_options` | Compare user-supplied equivalent packages | Public |
+| `plan_work_duration` | Person-hours and workdays from confirmed assumptions | Public |
+| `compare_material_lifecycle` | Compare user-supplied life-cycle assumptions | Public |
+| `get_estimate_access` | Quote allowance and eligible revision access | OAuth |
+| `estimate_home_service` | Routine labor-only estimate for a confirmed job | OAuth, quote allowance |
+| `estimate_project_cost` | Itemized estimate with labor, materials and exclusions | OAuth, quote allowance |
+| `get_saved_estimate` | Retrieve a saved dated quote | OAuth |
+| `evaluate_contractor_quote` | Compare an externally supplied contractor amount with a confirmed saved scope | OAuth |
 
-Estimate tools write a saved result and may consume a unit; they are not read-only. They do not book a service, charge a card or buy credits. Existing service-request and professional-registration tools retain their separate consent scopes.
+The tools **do not book a service, hire a professional, initiate SMS/phone calls or charge a payment card**. Any legacy `request_service`, appointment, dispatch, messaging or professional-registration action still visible in an old client is **obsolete**, not a feature of the current quoting product; update the client or visit the website for the correct quoting workflow.
 
-### Public planning tools
+### Endpoint compatibility
 
-The quote server release 0.6.0 adds material takeoff, purchase alternatives, work-duration arithmetic, lifecycle comparisons and dated national indices. These tools calculate from explicit measurements and requester-supplied prices or assumptions; they do not generate another current local market quotation. They do not use the individual allowance or commercial comparison credits.
+The canonical endpoint is `https://handlevo.com/api/quotes/mcp`. Compatibility URLs include `/api/chatgpt/mcp`, `/api/quotes/mcp/claude` and `/api/quotes/mcp/grok`. OAuth credentials are scoped to the declared resource URL; clients must preserve their original resource binding and complete the current authorization flow.
 
-[Public planning OpenAPI](https://handlevo.com/api/quotes/project/planning-openapi.json) · [Planning forms](https://handlevo.com/en/project-estimate/#project-planning)
+For compatible clients such as Claude, connect to `https://handlevo.com/api/quotes/mcp/claude`, consult public tools before authentication when appropriate, then authorize the protected estimating tools with the Handlevo account. Availability of a compatible endpoint does **not** imply approval or featuring in any external AI directory.
 
-### Data quality
+## Catalog and evidence / Catálogo y evidencia
 
-The catalog has 535 planning concepts: 59 routine labor references, 29 installed-price references, and 36 concepts with conditional local labor references (47 observations). The remaining 411 scopes require supplied prices. Local references preserve exact geography, quantity limits, source and scope; a published provider price is not a representative market average. A catalog entry is not a verified local rate. The 133 historical REMDB models remain separate 2023-dollar references. Public-road bid observations are identified by sector and location and do not become residential tariffs.
+The published catalog contains **535 planning concepts**, including **131 with some type of documented reference** and **404 that require a user-provided price**. Not every reference is applicable in every ZIP. Source dates, scope, location, exclusions, minimum service fees and whether a quote includes materials must remain explicit. These numbers describe reference coverage, **not** a claim of universal local pricing.
 
-Current outputs keep labor and materials separate where the underlying source allows it. An inseparable installed package is labeled as such. Dates, unavailable source dates, confidence, exclusions, and planning-only status remain visible. A difference from a reference range does not prove overcharging. Photos are supporting evidence; unconfirmed measurements and hidden conditions are not treated as known facts.
+El catálogo publicado contiene **535 conceptos**, de los cuales **131 cuentan con alguna referencia documentada** y **404 requieren introducir precios**. Cada fuente se utiliza únicamente en la zona y las condiciones correspondientes. No se convierten licitaciones públicas o índices nacionales en tarifas residenciales locales sin justificación.
 
-[Project estimator](https://handlevo.com/en/project-estimate/) · [Access contract](https://handlevo.com/api/quotes/individual) · [Connector privacy](https://handlevo.com/en/quote-app-privacy/) · [Connector terms](https://handlevo.com/en/quote-app-terms/)
+## Commercial comparisons — legacy entitlements
 
-## Commercial comparisons for agents
+The separate [Handlevo US Home Labor Comparisons](https://handlevo.com/api/quotes/commercial) connector compares the labor-only cost basis of one eligible job across 2–5 U.S. ZIP codes. It has its **own historical bearer-credit entitlement**, separate from the individual daily allowance. **New pack purchases are currently unavailable during the quoting-platform transition.** Previously issued valid keys may continue to have access according to their existing terms; do not purchase a new pack unless the live checkout explicitly reopens and publishes its applicable terms.
 
-Use [Handlevo US Home Labor Comparisons](https://handlevo.com/api/quotes/commercial) to compare the same job across 2–5 US ZIP codes. A one-time USD 5 purchase covers 100 completed comparisons. Materials are excluded. Individual estimates use the separate daily account allowance described above.
+- Commercial MCP: `https://handlevo.com/api/quotes/mcp/commercial`
+- Commercial manifest: [commercial/server.json](commercial/server.json)
+- Individual manifest: [server.json](server.json)
 
-1. Read the [OpenAPI and MPP terms](https://handlevo.com/openapi.json). Validate the service, quantity and locations with the free preflight before paying.
-2. With buyer approval, purchase a pack through Stripe Checkout or MPP. Keep the key in secret storage. Never paste it into a conversation, URL or tool arguments.
-3. Connect to `https://handlevo.com/api/quotes/mcp/commercial` using Streamable HTTP and an Authorization header with the Bearer scheme. Call `compare_home_labor_by_zip`. Reuse the same request ID and input on retries.
+## Privacy and publisher status
 
-[Commercial registration metadata](commercial/server.json) · [Individual registration metadata](server.json)
+Information shown by Handlevo, GitHub, ChatGPT, Glama, Wever, SealKeeper or another directory may be cached at different times. **This repository describes the current quoting product; it is not proof that a third-party directory has refreshed its listing.** The provider must separately publish or verify each external listing.
 
-## Connect in Claude
-
-1. Open **Plugins → Add → Add custom connector**.
-2. Enter **Handlevo Cotizaciones** and `https://handlevo.com/api/quotes/mcp/claude`.
-3. Connect and authorize your Handlevo account when a protected tool requests sign-in. Public catalog and preflight tools can be used before sign-in. In a chat, describe the job, ZIP code, and size or quantity.
-
-The server supports OAuth with PKCE and resource-bound tokens. Claude supports OAuth registration and lazy authentication; clients must complete the sign-in flow before requesting a personal estimate. In xAI remote MCP integrations, use an authorized bearer credential in the Authorization header. API compatibility does not mean that a directory listing has been reviewed or approved.
-
-[Get an estimate on Handlevo](https://handlevo.com/en/coverage/) · [How estimates are calculated](https://handlevo.com/en/how-we-estimate/) · [Privacy](https://handlevo.com/en/privacy/)
-
-## Español
-
-[Handlevo](https://handlevo.com/es/) es una plataforma 100 % en línea en Estados Unidos, no una empresa local de servicios. Este conector MCP público consulta estimados preliminares de mano de obra para trabajos elegibles. Indica el trabajo, el código ZIP y la cantidad o las medidas cuando correspondan. Los materiales se calculan por separado. El estimado no es un precio final ni una reserva.
-
-En Claude, abre **Plugins → Agregar → Agregar conector personalizado**. Escribe **Handlevo Cotizaciones**, pega `https://handlevo.com/api/quotes/mcp/claude` y autoriza tu cuenta de Handlevo cuando la herramienta solicite iniciar sesión.
-
-[Cobertura y precios](https://handlevo.com/es/cobertura/) · [Cómo calculamos los estimados](https://handlevo.com/es/como-calculamos-estimados/) · [Privacidad](https://handlevo.com/es/privacidad/)
-
-### Cuota y presupuestos por partidas
-
-Tienes una cotización útil por cuenta y día, compartida entre la web y los conectores. Las correcciones, fotos adicionales, reintentos y recuperaciones del mismo trabajo no consumen otra. Conserva el `jobId`; usa un `requestId` nuevo sólo cuando cambien los datos. Solicitar profesionales y seguir encargos mantiene su acceso gratuito.
-
-El [presupuesto por partidas](https://handlevo.com/es/presupuesto/) admite hasta 20 líneas, separa mano de obra y materiales y muestra fuentes, fechas y exclusiones. Los conceptos sin tarifa verificada piden un precio aportado. El paquete comercial de comparaciones entre ZIP tiene un saldo distinto. No está activada la compra de cotizaciones individuales.
-
-El catálogo actual reúne 535 conceptos: 124 tienen alguna referencia compatible y 411 necesitan precios aportados. Las 47 observaciones locales conservan límites de zona, cantidad y alcance. También hay herramientas públicas para calcular materiales y paquetes, comparar precios aportados, planificar duración con rendimientos indicados y comparar costes de mantenimiento y reemplazo. No inventan precios ni sustituyen una cotización local.
-
-## Platform distribution
-
-The server preserves existing endpoint URLs and verification routes. Connector behavior and public documentation can be updated immediately; a third-party directory may require a separate review or publication step. Follow each platform's current commerce rules. The ChatGPT connector does not offer or initiate digital-credit purchases; it may use already acquired entitlements.
-
-## HVAC cost guide / Guía de costos de climatización
-
-- [English: What affects HVAC repair costs?](https://handlevo.com/en/guides/hvac-replacement-cost/)
-- [Español: ¿Cuánto puede costar reparar el aire o la calefacción?](https://handlevo.com/es/costos-de-aire-acondicionado-y-calefaccion/)
-
-The guides are informational and do not offer or quote HVAC work. Las guías son informativas: no ofrecen ni cotizan trabajos de climatización.
-
-## Online estimate checklist
-
-- [Garage organization: online estimate checklist](community/garage-organization-estimate-checklist.md): a copyable description for an initial online estimate.
+See the authoritative [Handlevo website](https://handlevo.com/), [connector privacy policy](https://handlevo.com/en/quote-app-privacy/) and [connector terms](https://handlevo.com/en/quote-app-terms/) before authorizing a protected tool.
