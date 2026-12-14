@@ -3,7 +3,7 @@
   "name": "io.github.infocubatv/handlevo-labor-comparisons",
   "title": "Handlevo US Home Labor Comparisons",
   "description": "Compare labor-only reference costs for one eligible job across 2–5 U.S. ZIP codes. Existing commercial bearer entitlements only; new credit purchases are currently paused. No booking or contractor dispatch.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://handlevo.com/api/quotes/commercial",
   "repository": {
     "url": "https://github.com/infocubatv/handlevo-cotizaciones",
