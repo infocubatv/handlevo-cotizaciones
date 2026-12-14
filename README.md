@@ -21,6 +21,11 @@ Individual credit purchases are not enabled. The commercial comparison product b
 | `get_estimate_catalog` | Find exact concepts, units, measurement bases and missing inputs | Public |
 | `preflight_project_estimate` | Validate up to 20 project lines without amounts or consumption | Public |
 | `get_price_evidence` | Read dated evidence with source, scope, sector and geography | Public |
+| `calculate_material_takeoff` | Calculate material quantities and whole packages from confirmed measurements and coverage | Public, no quote unit |
+| `get_material_cost_indices` | Read dated national material-price indices; not retail prices | Public, no quote unit |
+| `compare_material_options` | Compare 2–5 supplied package prices for equivalent use | Public, explicit comparison assumptions |
+| `plan_work_duration` | Calculate person-hours and crew working days from supplied productivity or hours | Public, no inferred productivity |
+| `compare_material_lifecycle` | Compare supplied installation, maintenance and replacement assumptions | Public, no forecast of market prices |
 | `get_estimate_access` | Read the account allowance and revision access | OAuth |
 | `estimate_home_service` | Preliminary labor estimate for a measured routine service | OAuth and available allowance |
 | `estimate_project_cost` | Structured project estimate with labor, materials, waste, sources and exclusions | OAuth and available allowance |
@@ -30,9 +35,15 @@ Individual credit purchases are not enabled. The commercial comparison product b
 
 Estimate tools write a saved result and may consume a unit; they are not read-only. They do not book a service, charge a card or buy credits. Existing service-request and professional-registration tools retain their separate consent scopes.
 
+### Public planning tools
+
+The quote server release 0.6.0 adds material takeoff, purchase alternatives, work-duration arithmetic, lifecycle comparisons and dated national indices. These tools calculate from explicit measurements and requester-supplied prices or assumptions; they do not generate another current local market quotation. They do not use the individual allowance or commercial comparison credits.
+
+[Public planning OpenAPI](https://handlevo.com/api/quotes/project/planning-openapi.json) · [Planning forms](https://handlevo.com/en/project-estimate/#project-planning)
+
 ### Data quality
 
-The catalog has 518 planning concepts: 59 routine labor references, 29 installed-price references with geographic limits, and 430 scopes requiring supplied prices. A catalog entry is not a verified local rate. The 133 historical REMDB models remain separate 2023-dollar references. Public-road bid observations are identified by sector and location and do not become residential tariffs.
+The catalog has 535 planning concepts: 59 routine labor references, 29 installed-price references, and 36 concepts with conditional local labor references (47 observations). The remaining 411 scopes require supplied prices. Local references preserve exact geography, quantity limits, source and scope; a published provider price is not a representative market average. A catalog entry is not a verified local rate. The 133 historical REMDB models remain separate 2023-dollar references. Public-road bid observations are identified by sector and location and do not become residential tariffs.
 
 Current outputs keep labor and materials separate where the underlying source allows it. An inseparable installed package is labeled as such. Dates, unavailable source dates, confidence, exclusions, and planning-only status remain visible. A difference from a reference range does not prove overcharging. Photos are supporting evidence; unconfirmed measurements and hidden conditions are not treated as known facts.
 
@@ -71,6 +82,8 @@ En Claude, abre **Plugins → Agregar → Agregar conector personalizado**. Escr
 Tienes una cotización útil por cuenta y día, compartida entre la web y los conectores. Las correcciones, fotos adicionales, reintentos y recuperaciones del mismo trabajo no consumen otra. Conserva el `jobId`; usa un `requestId` nuevo sólo cuando cambien los datos. Solicitar profesionales y seguir encargos mantiene su acceso gratuito.
 
 El [presupuesto por partidas](https://handlevo.com/es/presupuesto/) admite hasta 20 líneas, separa mano de obra y materiales y muestra fuentes, fechas y exclusiones. Los conceptos sin tarifa verificada piden un precio aportado. El paquete comercial de comparaciones entre ZIP tiene un saldo distinto. No está activada la compra de cotizaciones individuales.
+
+El catálogo actual reúne 535 conceptos: 124 tienen alguna referencia compatible y 411 necesitan precios aportados. Las 47 observaciones locales conservan límites de zona, cantidad y alcance. También hay herramientas públicas para calcular materiales y paquetes, comparar precios aportados, planificar duración con rendimientos indicados y comparar costes de mantenimiento y reemplazo. No inventan precios ni sustituyen una cotización local.
 
 ## Platform distribution
 
