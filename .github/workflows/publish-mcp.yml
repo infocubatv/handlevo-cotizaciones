@@ -1,21 +1,54 @@
-name: Publish MCP Registry listing
+name: Publish Handlevo MCP Registry listings
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - server.json
+      - commercial/server.json
+
+concurrency:
+  group: handlevo-mcp-registry
+  cancel-in-progress: false
 
 jobs:
   publish:
+    # Version changes are published deliberately, not with ordinary documentation edits.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[publish-registry]')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
       id-token: write
     steps:
-      - name: Check out the listing
+      - name: Check out public Handlevo descriptors
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           persist-credentials: false
-      - name: Download and verify the publisher
+
+      - name: Validate identity and legacy-free descriptions
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, re
+          pairs = [
+              ("server.json", "io.github.infocubatv/handlevo-cotizaciones", "https://handlevo.com/api/quotes/mcp/claude"),
+              ("commercial/server.json", "io.github.infocubatv/handlevo-labor-comparisons", "https://handlevo.com/api/quotes/mcp/commercial"),
+          ]
+          for filepath, name, endpoint in pairs:
+              with open(filepath, encoding="utf-8") as f:
+                  item = json.load(f)
+              assert item["name"] == name
+              assert item["repository"]["url"] == "https://github.com/infocubatv/handlevo-cotizaciones"
+              assert item["remotes"][0]["url"] == endpoint
+              assert re.fullmatch(r"\d+\.\d+\.\d+", item["version"])
+              desc = item["description"].lower()
+              assert "no " in desc and ("booking" in desc or "hiring" in desc)
+              print(f"Validated {filepath}, version {item['version']}")
+          PY
+
+      - name: Download and verify official publisher
         working-directory: ${{ runner.temp }}
         run: |
           set -euo pipefail
@@ -25,9 +58,16 @@ jobs:
             "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/$archive?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           printf '%s  %s\n' 'ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59' "$archive" | sha256sum --check
           tar -xzf "$archive" mcp-publisher
-      - name: Publish the listing
+
+      - name: Validate official MCP schema
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" validate ./server.json
+          "$RUNNER_TEMP/mcp-publisher" validate ./commercial/server.json
+
+      - name: Publish metadata via GitHub OIDC
         run: |
           set -euo pipefail
           publisher="$RUNNER_TEMP/mcp-publisher"
           "$publisher" login github-oidc
           "$publisher" publish ./server.json
+          "$publisher" publish ./commercial/server.json
