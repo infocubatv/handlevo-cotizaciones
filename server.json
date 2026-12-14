@@ -3,7 +3,7 @@
   "name": "io.github.infocubatv/handlevo-cotizaciones",
   "title": "Handlevo Cotizaciones",
   "description": "Professional U.S. job estimating software: itemized labor and materials by ZIP, dated sources, one eligible free new quote daily per verified account across website and OAuth MCP. No hiring, booking, dispatch or calls.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "websiteUrl": "https://handlevo.com/",
   "repository": {
     "url": "https://github.com/infocubatv/handlevo-cotizaciones",
