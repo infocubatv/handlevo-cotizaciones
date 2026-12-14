@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.infocubatv/handlevo-labor-comparisons",
   "title": "Handlevo US Home Labor Comparisons",
-  "description": "Compare labor costs across 2–5 US ZIP codes. Prepaid USD 5 per 100 comparisons. Materials excluded.",
+  "description": "Compare labor-only reference costs for one eligible job across 2–5 U.S. ZIP codes. Existing commercial bearer entitlements only; new credit purchases are currently paused. No booking or contractor dispatch.",
   "version": "1.0.0",
   "websiteUrl": "https://handlevo.com/api/quotes/commercial",
   "repository": {
@@ -23,7 +23,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer followed by a space and your private Handlevo comparison key. Obtain via approved Stripe Checkout or MPP purchase.",
+          "description": "Bearer followed by a space and an existing valid private Handlevo comparison key. New commercial credit sales are currently paused; do not paste keys in chats or URLs.",
           "isRequired": true,
           "isSecret": true
         }
