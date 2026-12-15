@@ -1,12 +1,9 @@
 name: Publish Handlevo MCP Registry listings
 
+# Publication is deliberate: editing a draft manifest never auto-publishes it.
+# This avoids skipped/failed release runs and prevents accidental listing changes.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - server.json
-      - commercial/server.json
 
 concurrency:
   group: handlevo-mcp-registry
@@ -14,8 +11,7 @@ concurrency:
 
 jobs:
   publish:
-    # Version changes are published deliberately, not with ordinary documentation edits.
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[publish-registry]')
+    # Explicit dispatch only, after manifest checks and approval of registry changes.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
