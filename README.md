@@ -65,13 +65,14 @@ For compatible clients such as Claude, connect to `https://handlevo.com/api/quot
 
 ## Catalog and evidence / Catálogo y evidencia
 
-The published catalog contains **535 planning concepts**, including **131 with some type of documented reference** and **404 that require a user-provided price**. Not every reference is applicable in every ZIP. Source dates, scope, location, exclusions, minimum service fees and whether a quote includes materials must remain explicit. These numbers describe reference coverage, **not** a claim of universal local pricing.
+Read the [live project catalog](https://handlevo.com/api/quotes/project/catalog) for current reference coverage, scope IDs, canonical units, and required inputs. Its `version` and `stats` fields identify the actual published catalog. Do not use a hard-coded reference count from this repository or a cached directory as proof of live price availability. A referenced concept can still lack applicable pricing at a particular ZIP, quantity, or scope. Published local benchmarks, dated installed packages, and requester-supplied allowances are distinct pricing bases.
 
-El catálogo publicado contiene **535 conceptos**, de los cuales **131 cuentan con alguna referencia documentada** y **404 requieren introducir precios**. Cada fuente se utiliza únicamente en la zona y las condiciones correspondientes. No se convierten licitaciones públicas o índices nacionales en tarifas residenciales locales sin justificación.
+Consulta el [catálogo de proyectos publicado](https://handlevo.com/api/quotes/project/catalog) para conocer la versión, cobertura, partidas, unidades y entradas requeridas. Sus campos `version` y `stats` reflejan el catálogo que responde en producción. Una partida con referencias puede carecer de precio aplicable a un ZIP, una cantidad o un alcance concretos. No se convierten licitaciones públicas o índices nacionales en tarifas residenciales locales sin justificación.
+
 
 ## Commercial comparisons — legacy entitlements
 
-The separate [Handlevo US Home Labor Comparisons](https://handlevo.com/api/quotes/commercial) connector compares the labor-only cost basis of one eligible job across 2–5 U.S. ZIP codes. It has its **own historical bearer-credit entitlement**, separate from the individual daily allowance. **New pack purchases are currently unavailable during the quoting-platform transition.** Previously issued valid keys may continue to have access according to their existing terms; do not purchase a new pack unless the live checkout explicitly reopens and publishes its applicable terms.
+The existing [Handlevo US Home Labor Comparisons](https://handlevo.com/api/quotes/commercial) compatibility endpoint is part of Handlevo, not a second estimating product. It compares the labor-only cost basis of one eligible job across 2–5 U.S. ZIP codes. It has its **own historical bearer-credit entitlement**, separate from the individual daily allowance. **New pack purchases are currently unavailable during the quoting-platform transition.** Previously issued valid keys may continue to have access according to their existing terms; do not purchase a new pack unless the live checkout explicitly reopens and publishes its applicable terms.
 
 - Commercial MCP: `https://handlevo.com/api/quotes/mcp/commercial`
 - Commercial manifest: [commercial/server.json](commercial/server.json)
