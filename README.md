@@ -67,6 +67,18 @@ Read the [live project catalog](https://handlevo.com/api/quotes/project/catalog)
 Consulta el [catálogo de proyectos publicado](https://handlevo.com/api/quotes/project/catalog) para conocer la versión, cobertura, partidas, unidades y entradas requeridas. Sus campos `version` y `stats` reflejan el catálogo que responde en producción. Una partida con referencias puede carecer de precio aplicable a un ZIP, una cantidad o un alcance concretos. No se convierten licitaciones públicas o índices nacionales en tarifas residenciales locales sin justificación.
 
 
+## Stripe MPP · Prepaid access / Acceso prepago
+
+[Live instructions](https://handlevo.com/api/quotes/commercial/mpp) · [OpenAPI](https://handlevo.com/openapi.json)
+
+Compatible agents without a business agreement may buy **100 units for USD 5** in a single authorized payment. No automatic refill. One labor estimate costs 1 unit, ZIP comparison 2, contractor review 3 and a project estimate 5. This balance is separate from subscription quotas and historical ZIP credits. One free daily estimate remains available through the verified account.
+
+Sin contrato ni suscripción, una recarga de US$5 compra 100 unidades. Mano de obra consume 1, comparación de ZIP 2, revisión 3 y proyecto 5. No se renueva automáticamente.
+
+1. Ask the payer for permission for the full USD 5. POST JSON with amountCents 500, credits 100 and purchaseId (32 random bytes as 64 lowercase hex digits, unique per purchase) to /api/quotes/commercial/mpp. A Stripe MPP client answers HTTP 402 with the same body and a Payment credential. Retry only that same credential on a lost response.
+2. Store the returned key privately in the client. Use it as Bearer on GET /api/quotes/commercial/mpp/usage for balance or POST to that URL for results. The professional MCP wrapper accepts the same credential. Never put keys or payment credentials into prompts.
+3. Send requestId (16–80 alphanumeric, underscore or hyphen), operation and arguments. Omit confirmCents to see the cost. Authorize the exact amount with confirmCents 5, 10, 15 or 25. Use the same requestId and arguments for retries. Contractor review requires an estimateRequestId from this same balance.
+
 ## Commercial comparisons — legacy entitlements
 
 The existing [Handlevo US Home Labor Comparisons](https://handlevo.com/api/quotes/commercial) compatibility endpoint is part of Handlevo, not a second estimating product. It compares the labor-only cost basis of one eligible job across 2–5 U.S. ZIP codes. It has its **own historical bearer-credit entitlement**, separate from the individual daily allowance. **New pack purchases are currently unavailable during the quoting-platform transition.** Previously issued valid keys may continue to have access according to their existing terms; do not purchase a new pack unless the live checkout explicitly reopens and publishes its applicable terms.
