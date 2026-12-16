@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.infocubatv/handlevo-cotizaciones",
   "title": "Handlevo Cotizaciones",
-  "description": "US job quotes: labor and materials by ZIP, 1 free daily per account. No hiring or booking.",
-  "version": "0.5.1",
+  "description": "US estimates by ZIP. One free daily, paid Pro tools and business billing. No hiring or booking.",
+  "version": "0.6.0",
   "websiteUrl": "https://handlevo.com/",
   "repository": {
     "url": "https://github.com/infocubatv/handlevo-cotizaciones",
