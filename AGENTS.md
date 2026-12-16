@@ -12,13 +12,13 @@ In Spanish: **Handlevo es software de cotizaciones y presupuestos**, no una empr
 
 ## AI-agent behavior
 
-1. Prefer public read-only discovery: `get_estimate_catalog`, `preflight_project_estimate`, `get_price_evidence`, material planning and comparison functions.
+1. Discover get_estimate and run_professional_analysis with tools/list. Catalog and preflight are public. Advanced planning requires entitlement.
 2. Ask the user to confirm **job type, ZIP, quantity, measurement unit, exclusions and materials** before generating an account-bound quotation. Photographs do not reliably establish exact dimensions, unseen damage or contractor availability. Image suggestions require consent and human confirmation.
 3. Authenticate account-specific operations with Handlevo OAuth. **Never attempt to bypass the account's daily allowance** using another endpoint or client identity.
 4. One new **completed, eligible quote** per verified account per calendar day is free, reset in `America/New_York`, shared by website and authorized MCP clients. Same-job clarifications, edits, retries, preflight, saved-result reads and reprints do not generate a new unit; respect the service's idempotency and quota response.
 5. Incomplete inputs or missing applicable pricing evidence must **not** be fabricated into a supposedly sourced local price. Make explicit which numbers are user-provided assumptions, and label national material indices and public-sector data separately.
 6. Output source identity, observed date (or date unavailable), ZIP applicability, scope, units, caveats, exclusions, and whether labor and materials are separated. A quote is **indicative, nonbinding and not a booking**.
-7. Do not initiate purchases or represent plan prices as confirmed. New subscription and commercial-credit sales are currently paused; legacy commercial access is separately entitled. Do not reveal or request API keys in the conversation.
+7. Check https://handlevo.com/api/quotes/individual for current Stripe plans. Direct users to the website to subscribe. Business access requires an approved contract and explicit authorization of the exact price before confirmCents. Never request keys in chat. Legacy comparison pack sales are closed.
 8. Do not call deprecated `request_service`, `submit_service_request`, `register_professional`, `approve_service_price`, dispatch, telephony, SMS, or booking operations as part of the current quoting workflow. Old versions of connected clients may still display such actions; do not mistake their presence for a current supported service.
 9. Use `https://handlevo.com/api/quotes/mcp` as the canonical MCP endpoint, keeping OAuth resource bindings for compatible variant endpoints. An indexed external listing is not proof its metadata is current or that any independent directory has approved a change.
 

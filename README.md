@@ -33,29 +33,26 @@ Permite elaborar y revisar presupuestos por partidas con trabajo, medidas confir
 
 En español: **una cotización nueva, completa y elegible gratis cada día por cuenta verificada**, compartida entre la web y los conectores de IA, con reinicio a medianoche de Nueva York. Consultar, corregir, recuperar o reimprimir la misma cotización no crea un nuevo consumo. Las consultas públicas del catálogo tampoco consumen cuota.
 
-**Plans / Planes:** Free, Básico, Pro and Equipo may appear as provisional offerings. **Prices and paid subscriptions are not presently open for new purchases.** Do not treat sample prices as approved tariffs. Existing commercial entitlements are separate and must not be silently converted into new subscriptions.
+## Plans / Planes
 
-## MCP tools
+[Monthly Stripe subscriptions](https://handlevo.com/#plans) include professional planning and additional estimates beyond the daily allowance. [Planes mensuales](https://handlevo.com/es/presupuesto/#plans) con herramientas profesionales y cotizaciones adicionales a la gratuita diaria.
 
-The individual and public estimating connector provides these tools. Some tools require OAuth; others are read-only public planning operations.
+| Plan | USD/month · USD al mes | Additional estimates/month · Adicionales al mes |
+| --- | ---: | ---: |
+| Basic | 4.99 | 10 |
+| Pro | 12.99 | 40 |
+| Premium | 24.99 | 100 |
 
-| Tool | Purpose | Access |
-| --- | --- | --- |
-| `get_estimate_catalog` | Concepts, units, scope and missing inputs | Public |
-| `preflight_project_estimate` | Validate project lines without generating a quote | Public |
-| `get_price_evidence` | Source, date, market sector, scope and geography | Public |
-| `calculate_material_takeoff` | Material quantities and whole packages | Public |
-| `get_material_cost_indices` | Dated aggregate indices, not retail prices | Public |
-| `compare_material_options` | Compare user-supplied equivalent packages | Public |
-| `plan_work_duration` | Person-hours and workdays from confirmed assumptions | Public |
-| `compare_material_lifecycle` | Compare user-supplied life-cycle assumptions | Public |
-| `get_estimate_access` | Quote allowance and eligible revision access | OAuth |
-| `estimate_home_service` | Routine labor-only estimate for a confirmed job | OAuth, quote allowance |
-| `estimate_project_cost` | Itemized estimate with labor, materials and exclusions | OAuth, quote allowance |
-| `get_saved_estimate` | Retrieve a saved dated quote | OAuth |
-| `evaluate_contractor_quote` | Compare an externally supplied contractor amount with a confirmed saved scope | OAuth |
+Check [current availability and prices](https://handlevo.com/api/quotes/individual) before quoting a plan. Users manage subscriptions on the website.
 
-The tools **do not book a service, hire a professional, initiate SMS/phone calls or charge a payment card**. Any legacy `request_service`, appointment, dispatch, messaging or professional-registration action still visible in an old client is **obsolete**, not a feature of the current quoting product; update the client or visit the website for the correct quoting workflow.
+## MCP tools / Herramientas
+
+- `get_estimate` — Single-job estimate, catalog, preflight, eligibility and saved results. Una cotización individual, catálogo, comprobación previa e historial.
+- `run_professional_analysis` — Subscription planning, multi-line estimates, materials, labor, equipment, duration and contractor comparisons. Presupuestos por partidas, materiales, mano de obra, equipos, duración y comparación de ofertas con suscripción.
+
+Inspect tools/list and use operation, describe=true and empty arguments to request the current input schema. Use OAuth for account actions. No hiring or booking.
+
+**Business / Empresas.** [Approved contracts only](https://handlevo.com/api/quotes/commercial/usage). Standard rates per successful result in USD are 0.05 for labor, 0.10 for ZIP comparisons, 0.15 for contractor review and 0.25 for project estimates. Check the contract rate first. Use confirmCents only with explicit spending authorization and retain requestId for identical retries. Monthly invoice, separate from subscriptions. Solo con contrato empresarial autorizado. Se factura mensualmente por resultado entregado según la tarifa contratada. Los paquetes antiguos no se venden.
 
 ### Endpoint compatibility
 
