@@ -1,7 +1,6 @@
-name: Publish Handlevo MCP Registry listings
+name: Publish the single Handlevo MCP listing
 
-# Publication is deliberate: editing a draft manifest never auto-publishes it.
-# This avoids skipped/failed release runs and prevents accidental listing changes.
+# Deliberate, owner-approved registry publication only.
 on:
   workflow_dispatch:
 
@@ -11,37 +10,28 @@ concurrency:
 
 jobs:
   publish:
-    # Explicit dispatch only, after manifest checks and approval of registry changes.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
       id-token: write
     steps:
-      - name: Check out public Handlevo descriptors
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - name: Check out public Handlevo descriptor
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           persist-credentials: false
 
-      - name: Validate identity and legacy-free descriptions
-        shell: bash
+      - name: Validate single canonical identity
         run: |
           python3 - <<'PY'
-          import json, re
-          pairs = [
-              ("server.json", "io.github.infocubatv/handlevo-cotizaciones", "https://handlevo.com/api/quotes/mcp/claude"),
-              ("commercial/server.json", "io.github.infocubatv/handlevo-labor-comparisons", "https://handlevo.com/api/quotes/mcp/commercial"),
-          ]
-          for filepath, name, endpoint in pairs:
-              with open(filepath, encoding="utf-8") as f:
-                  item = json.load(f)
-              assert item["name"] == name
-              assert item["repository"]["url"] == "https://github.com/infocubatv/handlevo-cotizaciones"
-              assert item["remotes"][0]["url"] == endpoint
-              assert re.fullmatch(r"\d+\.\d+\.\d+", item["version"])
-              desc = item["description"].lower()
-              assert "no " in desc and ("booking" in desc or "hiring" in desc)
-              print(f"Validated {filepath}, version {item['version']}")
+          import json, pathlib, re
+          item = json.loads(pathlib.Path("server.json").read_text())
+          assert item["name"] == "io.github.infocubatv/handlevo-cotizaciones"
+          assert item["repository"]["url"] == "https://github.com/infocubatv/handlevo-cotizaciones"
+          assert item["remotes"] == [{"type":"streamable-http","url":"https://handlevo.com/api/quotes/mcp"}]
+          assert re.fullmatch(r"\d+\.\d+\.\d+", item["version"])
+          assert not pathlib.Path("commercial/server.json").exists()
+          print("Validated the single Handlevo listing", item["version"])
           PY
 
       - name: Download and verify official publisher
@@ -55,15 +45,63 @@ jobs:
           printf '%s  %s\n' 'ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59' "$archive" | sha256sum --check
           tar -xzf "$archive" mcp-publisher
 
-      - name: Validate official MCP schema
-        run: |
-          "$RUNNER_TEMP/mcp-publisher" validate ./server.json
-          "$RUNNER_TEMP/mcp-publisher" validate ./commercial/server.json
-
-      - name: Publish metadata via GitHub OIDC
+      - name: Validate official schema and publish canonical version
         run: |
           set -euo pipefail
           publisher="$RUNNER_TEMP/mcp-publisher"
+          "$publisher" validate ./server.json
           "$publisher" login github-oidc
-          "$publisher" publish ./server.json
-          "$publisher" publish ./commercial/server.json
+          # A rerun must not republish an immutable version. Verify any existing
+          # exact version matches the checked-out descriptor before continuing.
+          if python3 - <<'PY'
+          import json, urllib.request, urllib.error, urllib.parse, sys
+          expected = json.load(open("server.json"))
+          url = "https://registry.modelcontextprotocol.io/v0.1/servers/" + urllib.parse.quote(expected["name"], safe="") + "/versions/" + expected["version"]
+          try:
+              with urllib.request.urlopen(url,timeout=20) as r: actual=json.load(r)
+          except urllib.error.HTTPError as e:
+              if e.code==404: sys.exit(3)
+              raise
+          assert actual["_meta"]["io.modelcontextprotocol.registry/official"]["status"]=="active"
+          assert all(actual["server"].get(k)==v for k,v in expected.items()), "Published descriptor differs"
+          print("Exact canonical version already active")
+          PY
+          then
+            echo "Canonical version already verified."
+          else
+            result=$?
+            test "$result" = 3
+            "$publisher" publish ./server.json
+          fi
+
+      - name: Verify canonical publication before retiring obsolete identity
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse
+          expected=json.load(open("server.json"))
+          url="https://registry.modelcontextprotocol.io/v0.1/servers/"+urllib.parse.quote(expected["name"],safe="")+"/versions/latest"
+          with urllib.request.urlopen(url,timeout=20) as r: actual=json.load(r)
+          assert actual["server"]["version"]==expected["version"]
+          assert actual["server"]["remotes"]==expected["remotes"]
+          assert actual["_meta"]["io.modelcontextprotocol.registry/official"]["status"]=="active"
+          print("Canonical identity active.")
+          PY
+          "$RUNNER_TEMP/mcp-publisher" status --status deleted --all-versions --yes \
+            --message "Retired by publisher. Use io.github.infocubatv/handlevo-cotizaciones at https://handlevo.com/api/quotes/mcp." \
+            io.github.infocubatv/handlevo-labor-comparisons
+
+      - name: Verify exactly one visible Handlevo identity
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse
+          root="https://registry.modelcontextprotocol.io/v0.1/servers"
+          with urllib.request.urlopen(root+"?search=io.github.infocubatv%2Fhandlevo&version=latest&limit=100",timeout=20) as r: data=json.load(r)
+          assert not data["metadata"].get("nextCursor")
+          assert [x["server"]["name"] for x in data["servers"]]==["io.github.infocubatv/handlevo-cotizaciones"]
+          old=urllib.parse.quote("io.github.infocubatv/handlevo-labor-comparisons",safe="")
+          with urllib.request.urlopen(root+"/"+old+"/versions?include_deleted=true&limit=100",timeout=20) as r: history=json.load(r)
+          assert history["servers"] and not history["metadata"].get("nextCursor")
+          assert all(x["_meta"]["io.modelcontextprotocol.registry/official"]["status"]=="deleted" for x in history["servers"])
+          print("Verified one visible Handlevo MCP; all obsolete versions retired.")
+          PY
