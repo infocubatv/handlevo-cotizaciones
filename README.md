@@ -12,6 +12,21 @@
 - **Quote-access contract:** https://handlevo.com/api/quotes/individual
 - **Planning OpenAPI:** https://handlevo.com/api/quotes/project/planning-openapi.json
 
+## Published estimating guides / Guías de presupuestos
+
+These public guides help define a measurable scope before estimating. They are available without an account; generating and saving a new eligible estimate requires a verified account. The professional material and multi-line planning tools require the appropriate plan. Handlevo does not hire or schedule contractors.
+
+Las guías públicas ayudan a definir el alcance antes de cotizar. Se pueden consultar sin cuenta; calcular y guardar una cotización nueva elegible requiere una cuenta verificada. Las herramientas profesionales de materiales y presupuestos por partidas requieren el plan correspondiente.
+
+| Topic / Tema | English | Español |
+| --- | --- | --- |
+| Labor / Mano de obra | [Labor cost estimator](https://handlevo.com/en/labor-cost-estimator/) | [Calculadora de mano de obra](https://handlevo.com/es/calculadora-costo-mano-de-obra/) |
+| Materials / Materiales | [Material cost planning](https://handlevo.com/en/material-cost-calculator/) | [Calculadora de materiales](https://handlevo.com/es/calculadora-costo-materiales/) |
+| Remodeling / Remodelación | [Remodeling cost estimates](https://handlevo.com/en/remodeling-cost-estimate/) | [Presupuesto de remodelación](https://handlevo.com/es/presupuesto-remodelacion/) |
+| Evidence and job guides / Evidencia y guías | [How we estimate](https://handlevo.com/en/how-we-estimate/#cost-guides) | [Cómo calculamos los costos](https://handlevo.com/es/como-calculamos-estimados/#cost-guides) |
+
+Start with the appropriate language of the [estimator](https://handlevo.com/en/project-estimate/) or [cotizador](https://handlevo.com/es/presupuesto/), select the work, enter the U.S. ZIP and confirm measurements. Sign in and explicitly calculate when ready. One eligible single-job estimate per verified account per New York day is free; a payment is not required when that allowance is available. Do not treat guide examples as current local prices.
+
 ## What the product does / Qué hace
 
 Create and revise itemized estimates using the job type, confirmed dimensions, quantity and U.S. ZIP code. Where available, see reference ranges with their original source, date, geography, limits and exclusions. Labor and materials are separated when supported by the evidence. You can also calculate material takeoffs, compare user-supplied material prices, plan work duration from supplied productivity assumptions, compare lifecycle costs, review saved quotes and print/export them as PDF.
