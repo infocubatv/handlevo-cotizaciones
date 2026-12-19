@@ -16,4 +16,4 @@ If you add photos, show the full area and one close-up of the shelving. Keep fac
 
 Handlevo's online estimate is preliminary and for labor. Do not assume materials, hauling, or installation are covered unless that scope is explicitly confirmed. No price is final on this checklist.
 
-[Open Handlevo's online garage organization guide for Tampa ZIP 33602](https://handlevo.com/en/local-services/33602/garage-organize/). For a different ZIP, use the [official site](https://handlevo.com/) and check the applicable service.
+Read the [current garage organization cost guide](https://handlevo.com/en/services/garage-organization/) or the [Spanish guide](https://handlevo.com/es/servicios/organizacion-del-garaje/). Then [open the estimator with garage organization selected](https://handlevo.com/en/project-estimate/?service=garage-organize#project-catalog), enter your own U.S. ZIP code and confirm the scope and hours. This is an estimating tool, not a service booking.
