@@ -1,8 +1,8 @@
 # Handlevo Cotizaciones — software de cotizaciones profesionales
 
-**Handlevo** es una plataforma de cotizaciones y presupuestos para trabajos de mantenimiento, reparaciones y mejoras en Estados Unidos. Funciona en la web y mediante conectores de IA. **No presta servicios físicos, no contrata ni busca profesionales, no gestiona citas, no realiza llamadas ni despacha trabajos.**
+**Handlevo** es una plataforma de cotizaciones y presupuestos para trabajos de mantenimiento, reparaciones y mejoras en Estados Unidos, con referencias adicionales para trabajos y zonas seleccionados de otros mercados. Funciona en la web y mediante conectores de IA. **No presta servicios físicos, no contrata ni busca profesionales, no gestiona citas, no realiza llamadas ni despacha trabajos.**
 
-**Handlevo** is an online estimating and job-quoting platform for U.S. maintenance, repairs and improvement projects, available through its website and compatible AI connectors. **Handlevo is not a contractor, booking service, professional marketplace, dispatcher or provider of on-site work.**
+**Handlevo** is an online estimating and job-quoting platform for U.S. maintenance, repairs and improvement projects, with additional estimates for explicitly supported jobs and areas in other markets, available through its website and compatible AI connectors. **Handlevo is not a contractor, booking service, professional marketplace, dispatcher or provider of on-site work.**
 
 - **Web:** https://handlevo.com/
 - **Presupuestos en español:** https://handlevo.com/es/presupuesto/
@@ -11,6 +11,14 @@
 - **Public catalog:** https://handlevo.com/api/quotes/project/catalog
 - **Quote-access contract:** https://handlevo.com/api/quotes/individual
 - **Planning OpenAPI:** https://handlevo.com/api/quotes/project/planning-openapi.json
+
+## Selected regional estimates / Cotizaciones regionales
+
+The US estimator uses ZIP codes. Separate regional estimates are available only for catalogued jobs, areas, quantities and units in Spain, Canada, Mexico, Switzerland, Austria, Great Britain and Belgium. They are not comprehensive countrywide coverage or verified contractor quotes. Use [available regional services](https://handlevo.com/en/project-estimate/#regional) or [servicios regionales](https://handlevo.com/es/presupuesto/#regional).
+
+For compatible remote MCP clients, inspect the currently eligible offers without spending an estimate by calling `get_estimate` with `{"operation":"estimate_regional","describe":true,"arguments":{}}`. Use the exact returned area, job and unit. Verify account access before requesting a new result. The same daily account allowance applies; never use a US ZIP rate as a substitute.
+
+En español: consulta primero los trabajos, zonas, cantidades y unidades admitidos en el catálogo regional. No presupongas cobertura nacional ni conviertas un precio estadounidense en una referencia de otro país.
 
 ## Published estimating guides / Guías de presupuestos
 
