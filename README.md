@@ -14,7 +14,7 @@
 
 ## Selected regional estimates / Cotizaciones regionales
 
-The US estimator uses ZIP codes. Separate regional estimates are available only for catalogued jobs, areas, quantities and units in Spain, Canada, Mexico, Switzerland, Austria, Great Britain and Belgium. They are not comprehensive countrywide coverage or verified contractor quotes. Use [available regional services](https://handlevo.com/en/project-estimate/#regional) or [servicios regionales](https://handlevo.com/es/presupuesto/#regional).
+Handlevo estimates U.S. work by ZIP code. For 25 additional countries, select the country, service and quantity in the [regional catalog](https://handlevo.com/en/markets/) or [catálogo por país](https://handlevo.com/es/markets/). Each entry specifies its service area and measurement unit.
 
 For compatible remote MCP clients, inspect the currently eligible offers without spending an estimate by calling `get_estimate` with `{"operation":"estimate_regional","describe":true,"arguments":{}}`. Use the exact returned area, job and unit. Verify account access before requesting a new result. The same daily account allowance applies; never use a US ZIP rate as a substitute.
 
@@ -41,9 +41,13 @@ Create and revise itemized estimates using the job type, confirmed dimensions, q
 
 Permite elaborar y revisar presupuestos por partidas con trabajo, medidas confirmadas, cantidad y código ZIP de Estados Unidos. Cuando existen fuentes aplicables, muestra rangos orientativos con fecha, ubicación, alcance y exclusiones. Separa mano de obra y materiales cuando la fuente lo permite. También calcula cantidades de materiales, compara precios aportados, planifica duración y permite revisar y exportar cotizaciones.
 
-**Pricing basis and limitations:** For eligible catalog work, Handlevo calculates an estimate from the confirmed scope, quantity and location using the applicable price references or productivity and geographic labor model. A manually entered unit price is an optional override. A modeled estimate is distinct from a directly observed local labor price, and a published supplier price is not necessarily a market average. Photographs are reference material; users must confirm quantities, measurements and hidden conditions. Estimates are indicative and neither final contractor offers nor guaranteed prices.
+**How pricing works**
 
-**Base de cálculo y limitaciones:** Para los trabajos elegibles del catálogo, Handlevo calcula el presupuesto con el alcance, la cantidad y la ubicación confirmados, usando las referencias aplicables o el modelo de productividad y mano de obra por lugar. Introducir un precio unitario manual es opcional. Un resultado modelado se distingue de un precio local de mano de obra observado directamente; una referencia publicada de proveedor tampoco garantiza que represente el promedio del mercado. Una fotografía no establece medidas exactas, cantidades ni daños ocultos. Las cotizaciones son orientativas y no constituyen ofertas vinculantes.
+Handlevo uses scope, quantities, location, published rates and trade productivity to estimate costs. Each item describes the pricing basis and what it includes. Confirm measurements when using a photo. You can supply your own unit prices for a custom scenario.
+
+**Cómo calculamos los costos**
+
+Handlevo combina el alcance, las cantidades, la ubicación, las tarifas publicadas y el rendimiento por oficio. Cada partida identifica su base de cálculo y qué incluye. Confirma las medidas si usas una foto. También puedes aportar precios unitarios para comparar escenarios.
 
 ## Free allowance and account security / Cuota gratuita y seguridad
 
@@ -96,7 +100,7 @@ Consulta el [catálogo de proyectos publicado](https://handlevo.com/api/quotes/p
 
 Compatible agents without a business agreement may buy **100 units for USD 5** in a single authorized payment. No automatic refill. One labor estimate costs 1 unit, ZIP comparison 2, contractor review 3 and a project estimate 5. This balance is separate from subscription quotas. One free daily estimate remains available through the verified account.
 
-Sin contrato ni suscripción, una recarga de US$5 compra 100 unidades. Mano de obra consume 1, comparación de ZIP 2, revisión 3 y proyecto 5. No se renueva automáticamente.
+Sin contrato ni suscripción, una recarga de US$5 compra 100 unidades. Mano de obra consume 1, comparación de ZIP 2, revisión 3 y proyecto 5. No se renueva automáticamente. Para un solo resultado, [Tempo MPP](https://handlevo.com/api/quotes/commercial/mpp/single) permite consultar el importe antes de pagar, desde US$0,05.
 
 1. Ask the payer for permission for the full USD 5. POST JSON with amountCents 500, credits 100 and purchaseId (32 random bytes as 64 lowercase hex digits, unique per purchase) to /api/quotes/commercial/mpp. A Stripe MPP client answers HTTP 402 with the same body and a Payment credential. Retry only that same credential on a lost response.
 2. Store the returned key privately in the client. Use it as Bearer on GET /api/quotes/commercial/mpp/usage for balance or POST to that URL for results. The professional MCP wrapper accepts the same credential. Never put keys or payment credentials into prompts.
